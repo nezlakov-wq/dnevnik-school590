@@ -1,11 +1,12 @@
 import {useCallback,useEffect,useState,type FormEvent} from 'react'
 import {supabase} from './lib/supabase'
+import {AuthGate} from './components/AuthGate'}
 import {GraduationCap,BookOpen,CalendarDays,ClipboardList,CheckCircle2,Settings,LogOut,RefreshCw,Plus} from 'lucide-react'
 type R=Record<string,any>
 type Tab='Обзор'|'Оценки'|'Расписание'|'Домашние задания'|'Посещаемость'|'Управление'
 const tabs:Tab[]=['Обзор','Оценки','Расписание','Домашние задания','Посещаемость']
 function Table({rows,cols,empty}:{rows:R[];cols:[string,(r:R)=>string][];empty:string}){return !rows.length?<div className="empty-state">{empty}</div>:<div className="table-scroll"><table className="data-table"><thead><tr>{cols.map(c=><th key={c[0]}>{c[0]}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={r.id||i}>{cols.map(c=><td key={c[0]}>{c[1](r)||'—'}</td>)}</tr>)}</tbody></table></div>}
-export default function App(){
+function DashboardRoot(){
  const [tab,setTab]=useState<Tab>('Обзор'),[dark,setDark]=useState(false),[user,setUser]=useState<R|null>(null),[role,setRole]=useState('student'),[profile,setProfile]=useState<R|null>(null)
  const [db,setDb]=useState<Record<string,R[]>>({}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[ok,setOk]=useState('')
  const [className,setClassName]=useState(''),[subjectName,setSubjectName]=useState(''),[enClass,setEnClass]=useState(''),[enStudent,setEnStudent]=useState(''),[asClass,setAsClass]=useState(''),[asSubject,setAsSubject]=useState(''),[asTeacher,setAsTeacher]=useState('')
@@ -55,3 +56,5 @@ export default function App(){
  <section className="panel data-panel"><h2>Отметить посещаемость</h2><form className="form-grid" onSubmit={e=>insert(e,'attendance',{student_id:aStudent,class_id:aClass,lesson_date:aDate,status:aStatus,marked_by:user.id},()=>{})}><label>Класс<select required value={aClass} onChange={e=>{setAClass(e.target.value);setAStudent('')}}><option value="">Выберите</option>{classes.filter(c=>admin||classIds.includes(c.id)).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label>Ученик<select required value={aStudent} onChange={e=>setAStudent(e.target.value)}><option value="">Выберите</option>{students(aClass).map(p=><option key={p.id} value={p.id}>{p.full_name||p.email}</option>)}</select></label><label>Дата<input type="date" value={aDate} onChange={e=>setADate(e.target.value)}/></label><label>Статус<select value={aStatus} onChange={e=>setAStatus(e.target.value)}><option value="present">Присутствует</option><option value="absent">Отсутствует</option><option value="late">Опоздал</option><option value="excused">Уважительная причина</option></select></label><button className="primary-btn">Сохранить отметку</button></form></section></>}
  <footer>© 2026 Dnevnik School590 <span>Электронный школьный дневник · Supabase</span></footer></div></main></div>
 }
+
+export default function App(){return <AuthGate><DashboardRoot/></AuthGate>}
