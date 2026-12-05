@@ -138,7 +138,7 @@ export function AuthGate({ children }: Props) {
       {mode==='signup'&&<><label htmlFor="school-name">ФИО</label><input id="school-name" autoComplete="name" required maxLength={120} value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Иванов Иван"/></>}
       <label htmlFor="school-email">Электронная почта</label>
       <input id="school-email" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/>
-      {mode!=='forgot'&&<><label htmlFor="school-password">{mode==='recovery'?'Новый пароль':'Пароль'}</label><input id="school-password" type="password" autoComplete={mode==='login'?'current-password':'new-password'} minLength={mode==='signup'?8:6} required value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==='signup'?'Не менее 8 символов':'Ваш пароль'}/></>}
+      {mode!=='forgot'&&<><label htmlFor="school-password">Пароль</label><input id="school-password" type="password" autoComplete={mode==='login'?'current-password':'new-password'} minLength={mode==='signup'?8:6} required value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==='signup'?'Не менее 8 символов':'Ваш пароль'}/></>}
       {error&&<div className="auth-error">{error}</div>}{notice&&<div className="success-banner">{notice}</div>}
       <button disabled={busy}>{busy?'Подождите...':mode==='login'?'Войти':mode==='signup'?'Создать аккаунт':'Отправить ссылку'}</button>
     </form>
