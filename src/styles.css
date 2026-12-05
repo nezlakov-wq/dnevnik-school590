@@ -20,3 +20,41 @@
 
 /* Per-class grade, attendance and homework tables */
 .class-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.class-board-head h2{margin-bottom:7px}.class-picker{display:grid;gap:7px;min-width:190px;color:var(--muted);font-size:12px;font-weight:600}.class-picker select{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font:inherit}.class-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.class-tab{border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:10px 15px;border-radius:10px;font:600 12px 'DM Sans';cursor:pointer}.class-tab.active{background:#647cf6;color:#fff;border-color:#647cf6}@media(max-width:700px){.class-board-head{align-items:stretch;flex-direction:column}.class-picker{min-width:0}}
+
+
+/* Dark-only theme */
+:root{color-scheme:dark;background:#0b0e16}
+body{background:#0b0e16;color:#e8ecf7}
+.app,.app.dark{background:#0b0e16;--surface:#151a27;--text:#e8ecf7;--muted:#929db4;--line:#293247;--soft:#1b2232;color:var(--text)}
+.sidebar,.topbar,.stat-card,.panel,.term-pill,.icon-btn{background:var(--surface);border-color:var(--line);color:var(--text)}
+.nav-item{color:#9aa6bf}
+.nav-item.active,.dark .nav-item.active{background:#29345a;color:#aebdff}
+.school-label,.eyebrow{color:#8290ad}
+.brand span,.profile-text span,.subtitle,footer,.crumb{color:var(--muted)}
+.help-card{background:linear-gradient(135deg,#202944,#29213f);color:#e8ecf7}
+.help-card p{color:#a5afc6}
+.avatar{background:#33304a;color:#c5b7ff}
+.stat-icon,.purple,.blue,.orange,.green{background:#252d43;color:#b5c3ff}
+.grade-mark.green,.grade-mark.blue{background:#253d3a;color:#8ce0b2}
+.week-day b{color:var(--text)}
+.lesson em,.task-tag,.class-picker select,.form-grid input,.form-grid select{background:var(--soft);color:var(--text);border-color:var(--line)}
+.data-table th{color:#9ba8c1;border-color:var(--line)}
+.data-table td{color:var(--text);border-color:var(--line)}
+.class-tab{background:var(--soft);border-color:var(--line);color:#aab4ca}
+.class-tab.active{background:#647cf6;color:#fff}
+.empty-state{color:var(--muted)}
+.auth-shell{background:radial-gradient(circle at 15% 15%,#20294a 0,transparent 36%),#0b0e16;color:#e8ecf7}
+.auth-card,.auth-setup{background:#151a27;border-color:#293247;color:#e8ecf7;box-shadow:0 24px 70px #0008}
+.auth-card p,.auth-setup p{color:#a1acc3}
+.auth-form label{color:#b4bfd4}
+.auth-form input{background:#0f1420;border-color:#303b53;color:#edf1fb}
+.auth-form input::placeholder{color:#68758e}
+.auth-form input:focus{border-color:#7889ed;box-shadow:0 0 0 3px #7889ed24}
+.auth-note{color:#929db4!important}
+.auth-switch{background:transparent;color:#aebdff;border:0}
+.auth-error{background:#452628;color:#ffb6b0}
+.success-banner{background:#173d30;color:#8ce0b2}
+.auth-setup code{background:#0f1420;color:#dce4f7}
+.demo-banner{background:#3a3020;border-color:#66502b;color:#f0cb83}
+.chip-list span{background:var(--soft);border-color:var(--line);color:var(--text)}
+@media(max-width:700px){.sidebar{background:#151a27}.scrim{background:#0009}}
