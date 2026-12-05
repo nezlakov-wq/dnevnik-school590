@@ -14,10 +14,10 @@ function DashboardRoot(){
  const [hClass,setHClass]=useState(''),[hSubject,setHSubject]=useState(''),[hTitle,setHTitle]=useState(''),[hDue,setHDue]=useState('')
  const [aClass,setAClass]=useState(''),[aStudent,setAStudent]=useState(''),[aDate,setADate]=useState(new Date().toISOString().slice(0,10)),[aStatus,setAStatus]=useState('present')
  const admin=role==='admin',teacher=role==='teacher'||admin
- const load=useCallback(async()=>{if(!supabase)return;setLoading(true);setError('');const {data:auth,error:e}=await supabase.auth.getUser();if(e||!auth.user){setUser(null);setLoading(false);return}
+ const load=useCallback(async()=>{const client=supabase;if(!client)return;setLoading(true);setError('');const {data:auth,error:e}=await client.auth.getUser();if(e||!auth.user){setUser(null);setLoading(false);return}
  setUser(auth.user as R);setRole(auth.user.app_metadata?.role||'student')
  const names=['profiles','classes','subjects','enrollments','teacher_assignments','grades','homework','timetable','attendance']
- const rs=await Promise.all(names.map(n=>supabase.from(n).select('*').limit(500)))
+ const rs=await Promise.all(names.map(n=>client.from(n).select('*').limit(500)))
  const next:Record<string,R[]>={};rs.forEach((r,i)=>{next[names[i]]=r.data||[];if(r.error)setError(r.error.message)})
  setDb(next);setProfile((next.profiles||[]).find(p=>p.id===auth.user!.id)||null);setLoading(false)
  },[])
