@@ -17,7 +17,11 @@ export function AuthGate({ children }: Props) {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [awaitingConfirmation, setAwaitingConfirmation] = useState(false)
   const [mode, setMode] = useState<Mode>('login')
+
+  // Always return Auth emails to the GitHub Pages app root, not the domain root.
+  const authRedirectUrl = () => new URL(import.meta.env.BASE_URL || '/', window.location.origin).toString()
 
   useEffect(() => {
     if (!supabase) { setLoading(false); return }
@@ -62,9 +66,10 @@ export function AuthGate({ children }: Props) {
     if (!supabase) return
     if (password.length < 8) { setError('Пароль должен содержать не менее 8 символов.'); return }
     setBusy(true); setError(''); setNotice('')
+    const redirectTo = authRedirectUrl()
     const { data, error: authError } = await supabase.auth.signUp({
       email: email.trim(), password,
-      options: { data: { full_name: fullName.trim() } },
+      options: { data: { full_name: fullName.trim() }, emailRedirectTo: redirectTo },
     })
     if (authError) setError(authError.message)
     else if (data.session && data.user) {
@@ -73,7 +78,8 @@ export function AuthGate({ children }: Props) {
       })
       if (profileError) setError('Аккаунт создан, но профиль не создан: ' + profileError.message)
     } else {
-      setNotice('Аккаунт создан. Проверьте почту и подтвердите адрес, затем войдите.')
+      setAwaitingConfirmation(true)
+      setNotice('Аккаунт создан. Откройте письмо от Dnevnik School590 и подтвердите адрес. Если письма нет, проверьте «Спам» или отправьте его повторно ниже.')
       setMode('login')
     }
     setBusy(false)
@@ -83,10 +89,22 @@ export function AuthGate({ children }: Props) {
     event.preventDefault()
     if (!supabase) return
     setBusy(true); setError(''); setNotice('')
-    const redirectTo = window.location.origin + import.meta.env.BASE_URL
+    const redirectTo = authRedirectUrl()
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo })
     if (resetError) setError(resetError.message)
     else setNotice('Если аккаунт с таким адресом существует, письмо для смены пароля отправлено. Проверьте входящие и папку «Спам».')
+    setBusy(false)
+  }
+
+  async function resendConfirmation() {
+    if (!supabase) return
+    if (!email.trim()) { setError('Сначала укажите электронную почту.'); return }
+    setBusy(true); setError(''); setNotice('')
+    const { error: resendError } = await supabase.auth.resend({
+      type: 'signup', email: email.trim(), options: { emailRedirectTo: authRedirectUrl() },
+    })
+    if (resendError) setError(resendError.message)
+    else setNotice('Запрос на повторное письмо отправлен. Проверьте входящие и папку «Спам».')
     setBusy(false)
   }
 
@@ -143,6 +161,7 @@ export function AuthGate({ children }: Props) {
       <button disabled={busy}>{busy?'Подождите...':mode==='login'?'Войти':mode==='signup'?'Создать аккаунт':'Отправить ссылку'}</button>
     </form>
     {mode==='login'&&<button className="auth-switch" type="button" onClick={()=>{setMode('forgot');setError('');setNotice('')}}>Забыли пароль?</button>}
+    {mode==='login'&&awaitingConfirmation&&<button className="auth-switch" type="button" disabled={busy} onClick={resendConfirmation}>Отправить письмо подтверждения повторно</button>}
     <button className="auth-switch" type="button" onClick={()=>{setMode(mode==='signup'?'login':'signup');setError('');setNotice('')}}>{mode==='signup'?'Уже есть аккаунт? Войти':mode==='login'?'Создать новый аккаунт':'Вернуться ко входу'}</button>
     <p className="auth-note">Доступ к оценкам и личным данным предоставляется только после входа и назначения в класс.</p>
   </div></div>
