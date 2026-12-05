@@ -17,5 +17,8 @@
     "typescript": "^5.7.2",
     "@supabase/supabase-js": "2.117.2"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5"
+  }
 }
