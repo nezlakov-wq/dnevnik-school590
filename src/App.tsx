@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { AuthGate } from './components/AuthGate'
-import { supabase } from './lib/supabase'
 import { LayoutDashboard, BookOpen, CalendarDays, ClipboardList, Users, Settings, Bell, ChevronDown, ChevronLeft, ChevronRight, TrendingUp, Clock3, GraduationCap, Menu, X, Sun, Moon, CheckCircle2 } from 'lucide-react'
 
 type Section = 'Обзор' | 'Оценки' | 'Расписание' | 'Домашние задания' | 'Мой класс'
@@ -22,7 +20,7 @@ function DashboardApp(){
   </aside>
   {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
   <main className="main">
-   <header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Школьный портал <span>/</span> <b>{section}</b></div><div className="top-actions"><button className="icon-btn" onClick={()=>setDark(!dark)} aria-label="Переключить тему">{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="icon-btn notification"><Bell size={19}/><i/></button><button className="icon-btn" title="Выйти" onClick={()=>supabase?.auth.signOut()}><X size={19}/></button><div className="top-avatar">Д</div></div></header>
+   <header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Школьный портал <span>/</span> <b>{section}</b></div><div className="top-actions"><button className="icon-btn" onClick={()=>setDark(!dark)} aria-label="Переключить тему">{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="icon-btn notification"><Bell size={19}/><i/></button><div className="top-avatar">Д</div></div></header>
    <div className="content"><div className="demo-banner">Демонстрационный макет: оценки, расписание и задания ниже пока примерные. Реальные школьные данные появятся после заполнения базы администратором.</div>
     <div className="welcome-row"><div><div className="eyebrow">СРЕДА, 9 ДЕКАБРЯ</div><h1>{title}</h1><p className="subtitle">{section==='Обзор'?'Хороший день, чтобы узнать что нового в школе.':'Вся необходимая информация о твоей учёбе.'}</p></div><div className="term-pill"><span className="term-dot"/> 2 четверть <ChevronDown size={15}/></div></div>
     {section==='Обзор'?<>
@@ -38,7 +36,7 @@ function DashboardApp(){
  </div>
 }
 function App(){
- return <AuthGate><DashboardApp /></AuthGate>
+ return <DashboardApp />
 }
 
 export default App
