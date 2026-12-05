@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState,type FormEvent} from 'react'
 import {supabase} from './lib/supabase'
-import {AuthGate} from './components/AuthGate'}
+import {AuthGate} from './components/AuthGate'
 import {GraduationCap,BookOpen,CalendarDays,ClipboardList,CheckCircle2,Settings,LogOut,RefreshCw,Plus} from 'lucide-react'
 type R=Record<string,any>
 type Tab='Обзор'|'Оценки'|'Расписание'|'Домашние задания'|'Посещаемость'|'Управление'
