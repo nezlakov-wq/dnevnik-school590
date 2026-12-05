@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AuthGate } from './components/AuthGate'
 import { supabase } from './lib/supabase'
-import { LayoutDashboard, BookOpen, CalendarDays, ClipboardList, Users, Settings, Search, Bell, ChevronDown, ChevronLeft, ChevronRight, TrendingUp, Clock3, GraduationCap, Menu, X, Sun, Moon, CheckCircle2 } from 'lucide-react'
+import { LayoutDashboard, BookOpen, CalendarDays, ClipboardList, Users, Settings, Bell, ChevronDown, ChevronLeft, ChevronRight, TrendingUp, Clock3, GraduationCap, Menu, X, Sun, Moon, CheckCircle2 } from 'lucide-react'
 
 type Section = 'Обзор' | 'Оценки' | 'Расписание' | 'Домашние задания' | 'Мой класс'
 const nav: {label: Section; icon: typeof LayoutDashboard}[] = [
