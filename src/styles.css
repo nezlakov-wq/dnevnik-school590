@@ -58,3 +58,22 @@ body{background:#0b0e16;color:#e8ecf7}
 .demo-banner{background:#3a3020;border-color:#66502b;color:#f0cb83}
 .chip-list span{background:var(--soft);border-color:var(--line);color:var(--text)}
 @media(max-width:700px){.sidebar{background:#151a27}.scrim{background:#0009}}
+
+
+/* Dark appearance for all user-facing settings and form controls */
+.app input,.app select,.app textarea,
+.auth-shell input,.auth-shell select,.auth-shell textarea,
+input,select,textarea{
+  color-scheme:dark;
+  background-color:#101624;
+  color:#e8ecf7;
+  border-color:#303b53;
+}
+input::placeholder,textarea::placeholder{color:#75819a}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:#7889ed;
+  box-shadow:0 0 0 3px #7889ed24;
+}
+option{background:#151a27;color:#e8ecf7}
+button{color:inherit}
+button:disabled{opacity:.55}
