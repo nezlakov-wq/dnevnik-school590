@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AuthGate } from './components/AuthGate'
+import { supabase } from './lib/supabase'
 import { LayoutDashboard, BookOpen, CalendarDays, ClipboardList, Users, Settings, Search, Bell, ChevronDown, ChevronLeft, ChevronRight, TrendingUp, Clock3, GraduationCap, Menu, X, Sun, Moon, CheckCircle2 } from 'lucide-react'
 
 type Section = 'Обзор' | 'Оценки' | 'Расписание' | 'Домашние задания' | 'Мой класс'
@@ -21,8 +22,8 @@ function DashboardApp(){
   </aside>
   {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
   <main className="main">
-   <header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Школьный портал <span>/</span> <b>{section}</b></div><div className="top-actions"><button className="icon-btn" onClick={()=>setDark(!dark)} aria-label="Переключить тему">{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="icon-btn notification"><Bell size={19}/><i/></button><div className="top-avatar">АК</div></div></header>
-   <div className="content">
+   <header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Школьный портал <span>/</span> <b>{section}</b></div><div className="top-actions"><button className="icon-btn" onClick={()=>setDark(!dark)} aria-label="Переключить тему">{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="icon-btn notification"><Bell size={19}/><i/></button><button className="icon-btn" title="Выйти" onClick={()=>supabase?.auth.signOut()}><X size={19}/></button><div className="top-avatar">АК</div></div></header>
+   <div className="content"><div className="demo-banner">Демонстрационный макет: оценки, расписание и задания ниже пока примерные. Реальные школьные данные появятся после заполнения базы администратором.</div>
     <div className="welcome-row"><div><div className="eyebrow">СРЕДА, 9 ДЕКАБРЯ</div><h1>{title}</h1><p className="subtitle">{section==='Обзор'?'Хороший день, чтобы узнать что нового в школе.':'Вся необходимая информация о твоей учёбе.'}</p></div><div className="term-pill"><span className="term-dot"/> 2 четверть <ChevronDown size={15}/></div></div>
     {section==='Обзор'?<>
      <section className="stats-grid"><div className="stat-card"><div className="stat-top"><span>Средний балл</span><span className="stat-icon purple"><TrendingUp size={18}/></span></div><div className="stat-value">4,6 <small>/ 5</small></div><div className="stat-foot positive">↗ +0,2 <span>за эту четверть</span></div></div><div className="stat-card"><div className="stat-top"><span>Оценок получено</span><span className="stat-icon blue"><BookOpen size={18}/></span></div><div className="stat-value">28</div><div className="stat-foot">За текущую четверть</div></div><div className="stat-card"><div className="stat-top"><span>Домашние задания</span><span className="stat-icon orange"><ClipboardList size={18}/></span></div><div className="stat-value">3 <small>активных</small></div><div className="stat-foot warning">Не забудь выполнить</div></div><div className="stat-card"><div className="stat-top"><span>Посещаемость</span><span className="stat-icon green"><CheckCircle2 size={18}/></span></div><div className="stat-value">96<small>%</small></div><div className="stat-foot positive">Отличный результат!</div></div></section>
