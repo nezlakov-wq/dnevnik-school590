@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AuthGate } from './components/AuthGate'
 import { LayoutDashboard, BookOpen, CalendarDays, ClipboardList, Users, Settings, Search, Bell, ChevronDown, ChevronLeft, ChevronRight, TrendingUp, Clock3, GraduationCap, Menu, X, Sun, Moon, CheckCircle2 } from 'lucide-react'
 
 type Section = 'Обзор' | 'Оценки' | 'Расписание' | 'Домашние задания' | 'Мой класс'
@@ -8,7 +9,7 @@ const nav: {label: Section; icon: typeof LayoutDashboard}[] = [
 const marks = [{subject:'Математика',teacher:'Ирина Сергеевна',mark:'5',date:'Сегодня',tone:'green'},{subject:'Русский язык',teacher:'Ольга Викторовна',mark:'4',date:'Сегодня',tone:'blue'},{subject:'История',teacher:'Андрей Петрович',mark:'5',date:'Вчера',tone:'green'},{subject:'Физика',teacher:'Елена Дмитриевна',mark:'4',date:'Вчера',tone:'blue'}]
 const tasks = [{subject:'Алгебра',title:'§ 12, номера 145–148',when:'Завтра',tag:'Важно'},{subject:'Литература',title:'Прочитать рассказ «После бала»',when:'Пятница',tag:'Чтение'},{subject:'Английский язык',title:'Workbook, page 36',when:'Понедельник',tag:'Практика'}]
 const week = [{day:'ПН',date:'7',active:false},{day:'ВТ',date:'8',active:false},{day:'СР',date:'9',active:true},{day:'ЧТ',date:'10',active:false},{day:'ПТ',date:'11',active:false}]
-function App(){
+function DashboardApp(){
  const [section,setSection]=useState<Section>('Обзор'); const [mobile,setMobile]=useState(false); const [dark,setDark]=useState(false)
  const title=section==='Обзор'?'Добро пожаловать!':section
  return <div className={dark?'app dark':'app'}>
@@ -35,4 +36,8 @@ function App(){
   </main>
  </div>
 }
+function App(){
+ return <AuthGate><DashboardApp /></AuthGate>
+}
+
 export default App
